@@ -29,6 +29,7 @@ const T = {
   fontCJK: '"PingFang SC", "Noto Sans SC", "Source Han Sans SC", system-ui, sans-serif',
   fontMono: '"SF Mono", "Cascadia Code", "JetBrains Mono", "Noto Sans Mono", monospace',
 };
+const BRAND_ICON_SRC = './resources/mcIcon_dark.png';
 
 const glassSurface = function(opacity, hue, blurPx) {
   return {
@@ -328,7 +329,11 @@ function App() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 4px 18px rgba(212,164,98,0.22)',
           }
-        }, React.createElement('span', { style: { fontFamily: T.fontMono, fontSize: '15px', color: T.darkBg, fontWeight: 700 } }, '\u2219\u2014')),
+        }, React.createElement('img', {
+          src: BRAND_ICON_SRC,
+          alt: '\u4E91\u557E\u56FE\u6807',
+          style: { width: '100%', height: '100%', borderRadius: 'inherit', objectFit: 'cover', display: 'block' }
+        })),
         React.createElement('span', { style: { fontFamily: T.fontCJK, fontSize: '15px', color: T.ink, fontWeight: 600, letterSpacing: '0.5px' } }, '\u4E91\u557E'),
         React.createElement('span', { style: { fontFamily: T.fontMono, fontSize: '10px', color: T.brassDark, letterSpacing: '2px', opacity: 0.6 } }, '\u00B7\u00B7\u00B7 \u2212\u2212\u2212')
       ),

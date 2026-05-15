@@ -32,6 +32,7 @@ const T = {
   glassBorder: 'rgba(255,255,255,0.10)',
   glassHighlight: 'rgba(255,255,255,0.18)',
 };
+const BRAND_ICON_SRC = './resources/mcIcon_dark.png';
 
 const glassSurface = function(opacity, hue, blurPx, saturate) {
   saturate = saturate || 1.6;
@@ -131,8 +132,8 @@ const PRIVACY_SECTIONS = [
     subs: ['\u83B7\u5F97\u60A8\u660E\u786E\u7684\u5355\u72EC\u540C\u610F\u540E', '\u4E3A\u63D0\u4F9B\u670D\u52A1\u6240\u5FC5\u9700\u7684\u5408\u4F5C\u65B9\uFF08\u5982\u4E91\u5B58\u50A8\uFF09\uFF0C\u53D7\u4FDD\u5BC6\u534F\u8BAE\u7EA6\u675F', '\u6839\u636E\u6CD5\u5F8B\u6CD5\u89C4\u3001\u53F8\u6CD5\u6216\u884C\u653F\u673A\u5173\u7684\u8981\u6C42', '\u5728\u5408\u5E76\u3001\u6536\u8D2D\u573A\u666F\u4E0B\uFF0C\u8981\u6C42\u7EE7\u4EFB\u65B9\u7EE7\u7EED\u53D7\u672C\u653F\u7B56\u7EA6\u675F'],
     highlights: ['\u4E0D\u552E\u5356\u6570\u636E', '\u9650\u5FC5\u8981\u5171\u4EAB', '\u7EE7\u4EFB\u65B9\u627F\u63A5\u4E49\u52A1'] },
   { num: '4', title: '\u6570\u636E\u5B58\u50A8\u4E0E\u5B89\u5168',
-    subs: ['\u6570\u636E\u5B58\u50A8\u4E8E\u4E2D\u56FD\u5883\u5185\u7684\u5B89\u5168\u670D\u52A1\u5668', '\u4F20\u8F93\u5C42\u52A0\u5BC6\uFF08TLS 1.3\uFF09+ \u5B58\u50A8\u52A0\u5BC6', '\u7AEF\u5230\u7AEF\u52A0\u5BC6\u9002\u7528\u4E8E\u7279\u5B9A\u6D88\u606F\u7C7B\u578B', '\u8BBF\u95EE\u63A7\u5236\u5BA1\u8BA1\u548C\u5B9A\u671F\u5B89\u5168\u8BC4\u4F30'],
-    highlights: ['\u4E2D\u56FD\u5883\u5185\u5B58\u50A8', '\u591A\u5C42\u52A0\u5BC6', '\u5B9A\u671F\u5B89\u5168\u8BC4\u4F30'] },
+    subs: ['\u6570\u636E\u5B58\u50A8\u4E8E\u53D7\u63A7\u5B89\u5168\u670D\u52A1\u5668', '\u4F20\u8F93\u5C42\u52A0\u5BC6\uFF08TLS 1.3\uFF09+ \u5B58\u50A8\u52A0\u5BC6', '\u7AEF\u5230\u7AEF\u52A0\u5BC6\u9002\u7528\u4E8E\u7279\u5B9A\u6D88\u606F\u7C7B\u578B', '\u8BBF\u95EE\u63A7\u5236\u5BA1\u8BA1\u548C\u5B9A\u671F\u5B89\u5168\u8BC4\u4F30'],
+    highlights: ['\u5B89\u5168\u5B58\u50A8', '\u591A\u5C42\u52A0\u5BC6', '\u5B9A\u671F\u5B89\u5168\u8BC4\u4F30'] },
   { num: '5', title: '\u60A8\u7684\u6570\u636E\u6743\u5229',
     subs: ['\u67E5\u9605\u6743\u2014\u2014\u67E5\u770B\u6211\u4EEC\u6301\u6709\u7684\u60A8\u7684\u4E2A\u4EBA\u4FE1\u606F', '\u66F4\u6B63\u6743\u2014\u2014\u66F4\u6B63\u4E0D\u51C6\u786E\u6216\u4E0D\u5B8C\u6574\u7684\u4FE1\u606F', '\u5220\u9664\u6743\u2014\u2014\u5728\u7B26\u5408\u6761\u4EF6\u4E0B\u5220\u9664\u60A8\u7684\u6570\u636E', '\u53EF\u643A\u5E26\u6743\u2014\u2014\u83B7\u53D6\u6570\u636E\u7ED3\u6784\u5316\u526F\u672C'],
     highlights: ['\u67E5\u9605\u6743', '\u66F4\u6B63\u6743', '\u5220\u9664\u6743', '\u53EF\u643A\u5E26\u6743'] },
@@ -186,7 +187,7 @@ function PrivacyPage() {
         },
           [{ value: '\uD83D\uDEE1', label: '\u4E0D\u552E\u5356\u6570\u636E', sub: '\u60A8\u7684\u6570\u636E\u4EC5\u4E3A\u670D\u52A1', color: T.signalGreen },
            { value: '\uD83D\uDD10', label: '\u591A\u5C42\u52A0\u5BC6', sub: 'TLS 1.3 + \u5B58\u50A8\u52A0\u5BC6', color: T.signalGreen },
-           { value: '\uD83C\uDF0D', label: '\u5883\u5185\u5B58\u50A8', sub: '\u4E2D\u56FD\u5883\u5185\u670D\u52A1\u5668', color: T.brassLight },
+           { value: '\uD83D\uDCC1', label: '\u5B89\u5168\u5B58\u50A8', sub: '\u5206\u7EA7\u5B58\u50A8\u4E0E\u6743\u9650\u63A7\u5236', color: T.brassLight },
            { value: '\u2705', label: '\u7528\u6237\u53EF\u63A7', sub: '\u67E5\u9605 \u00B7 \u66F4\u6B63 \u00B7 \u5220\u9664', color: T.signalAmber }].map(function(d, i) {
             return React.createElement('div', {
               key: i,
@@ -375,7 +376,11 @@ function App() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 4px 16px rgba(212,164,98,0.2)',
           }
-        }, React.createElement('span', { style: { fontFamily: T.fontMono, fontSize: '14px', color: T.darkBg, fontWeight: 700 } }, '\u2219\u2014')),
+        }, React.createElement('img', {
+          src: BRAND_ICON_SRC,
+          alt: '\u4E91\u557E\u56FE\u6807',
+          style: { width: '100%', height: '100%', borderRadius: 'inherit', objectFit: 'cover', display: 'block' }
+        })),
         React.createElement('span', { style: { fontFamily: T.fontCJK, fontSize: '15px', color: T.ink, fontWeight: 600, letterSpacing: '0.5px' } }, '\u4E91\u557E')
       ),
       React.createElement('span', { style: { fontFamily: T.fontMono, fontSize: '10px', color: T.brassDark, letterSpacing: '2px', opacity: 0.6 } }, '\uD83D\uDD12 PRIVACY')

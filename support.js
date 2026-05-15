@@ -32,6 +32,7 @@ const T = {
   glassBorder: 'rgba(255,255,255,0.10)',
   glassHighlight: 'rgba(255,255,255,0.18)',
 };
+const BRAND_ICON_SRC = './resources/mcIcon_dark.png';
 
 var hue = TWEAK_DEFAULTS.accentHue;
 var gOp = TWEAK_DEFAULTS.glassOpacity;
@@ -417,7 +418,11 @@ function App() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             boxShadow: '0 4px 16px rgba(212,164,98,0.2)',
           }
-        }, React.createElement('span', { style: { fontFamily: T.fontMono, fontSize: '14px', color: T.darkBg, fontWeight: 700 } }, '\u2219\u2014')),
+        }, React.createElement('img', {
+          src: BRAND_ICON_SRC,
+          alt: '\u4E91\u557E\u56FE\u6807',
+          style: { width: '100%', height: '100%', borderRadius: 'inherit', objectFit: 'cover', display: 'block' }
+        })),
         React.createElement('span', { style: { fontFamily: T.fontCJK, fontSize: '15px', color: T.ink, fontWeight: 600, letterSpacing: '0.5px' } }, '\u4E91\u557E')
       ),
       React.createElement('span', { style: { fontFamily: T.fontMono, fontSize: '10px', color: T.brassDark, letterSpacing: '2px', opacity: 0.6 } }, '\u2699 SUPPORT')
