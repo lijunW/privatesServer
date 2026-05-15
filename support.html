@@ -4,106 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>云啾 - 技术支持</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --panel: #111827;
-      --card: #1f2937;
-      --line: #334155;
-      --text: #e5e7eb;
-      --muted: #94a3b8;
-      --brand: #60a5fa;
-      --chip: #1e3a8a;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: radial-gradient(circle at top right, #1e293b, var(--bg));
-      color: var(--text);
-      font: 15px/1.8 -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-    }
-    .wrap { max-width: 920px; margin: 0 auto; padding: 32px 20px 72px; }
-    .nav { margin-bottom: 20px; }
-    .nav a { color: var(--muted); text-decoration: none; margin-right: 16px; }
-    .nav a:hover { color: var(--brand); }
-    h1 { margin: 0 0 10px; font-size: 34px; line-height: 1.25; }
-    .meta { color: var(--muted); margin-bottom: 20px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .card {
-      background: color-mix(in srgb, var(--card) 82%, transparent);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 20px;
-    }
-    .card h2 { margin: 0 0 8px; font-size: 18px; color: #dbeafe; }
-    .tag {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: color-mix(in srgb, var(--chip) 65%, transparent);
-      color: #bfdbfe;
-      font-size: 12px;
-      margin-bottom: 10px;
-    }
-    .faq .item + .item { margin-top: 10px; }
-    .faq .q { color: #dbeafe; font-weight: 600; margin-bottom: 4px; }
-    .faq .a { color: var(--muted); }
-    a { color: #93c5fd; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
-  </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="nav">
-      <a href="./terms.html">用户协议</a>
-      <a href="./privacy.html">隐私政策</a>
-      <a href="./support.html">技术支持</a>
-    </div>
-
-    <h1>云啾技术支持</h1>
-    <div class="meta">工作日 2 小时内优先响应，复杂问题会同步处理进度。</div>
-
-    <section class="grid">
-      <article class="card">
-        <div class="tag">邮箱支持</div>
-        <h2>frankisajoker@gmail.com</h2>
-        <div>建议附上问题截图、设备型号、系统版本和复现步骤。</div>
-      </article>
-      <article class="card">
-        <div class="tag">QQ 支持</div>
-        <h2>850594374</h2>
-        <div>添加好友时请备注“云啾 技术支持”，方便我们快速识别。</div>
-      </article>
-    </section>
-
-    <section class="card faq">
-      <h2>常见问题</h2>
-      <div class="item">
-        <div class="q">收不到消息通知怎么办？</div>
-        <div class="a">请检查系统通知权限、应用内通知开关，并确认省电策略未限制云啾后台活动。</div>
-      </div>
-      <div class="item">
-        <div class="q">订阅恢复失败怎么办？</div>
-        <div class="a">请先确认使用的是原购买账号，再在应用内执行“恢复购买”；若仍失败，请发邮件并附订单截图。</div>
-      </div>
-      <div class="item">
-        <div class="q">账号异常或疑似被盗如何处理？</div>
-        <div class="a">请第一时间联系我们并说明异常时间段，我们会协助冻结高风险会话并指导找回。</div>
-      </div>
-    </section>
-
-    <section class="card">
-      <h2>问题反馈建议模板</h2>
-      <div>设备型号 / 系统版本 / 云啾版本 / 问题出现时间 / 复现步骤 / 期望结果。</div>
-    </section>
-
-    <footer>© 2026 云啾. 保留所有权利。</footer>
-  </div>
+  <div id="root"></div>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="./support.js"></script>
 </body>
 </html>
